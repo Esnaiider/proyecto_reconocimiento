@@ -1,0 +1,16 @@
+RewriteEngine On
+
+# Autoriza encabezado Authorization
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+# Redirección si no es archivo físico ni carpeta
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Reescritura de endpoints
+RewriteRule ^guardarDatosusuario$ services_usuarios.php?accion=guardar [L,QSA]
+RewriteRule ^consultarDatosusuario$ services_usuarios.php?accion=consultar [L,QSA]
+RewriteRule ^consultarEmpresas$ services_usuarios.php?accion=consultar_empresas [L,QSA]
+RewriteRule ^eliminarDatosusuario$ services_usuarios.php?accion=eliminar [L,QSA]
+RewriteRule ^editarDatosusuario$ services_usuarios.php?accion=editar [L,QSA]
